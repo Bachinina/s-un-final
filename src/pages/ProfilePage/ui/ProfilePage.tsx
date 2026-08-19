@@ -1,11 +1,10 @@
 import classNames from 'classnames';
-import { WithProtection } from '@shared/store/HOCs/WithProtection';
 import { Button } from '@shared/ui/Button';
 import { ButtonBack } from '@shared/ui/ButtonBack';
 import { Input } from '@shared/ui/Input';
 import s from './ProfilePage.module.css';
 
-export const ProfilePage = WithProtection(() => {
+export const ProfilePage = () => {
 	return (
 		<div className='container content'>
 			<ButtonBack />
@@ -86,4 +85,4 @@ export const ProfilePage = WithProtection(() => {
 			</form>
 		</div>
 	);
-});
+};

@@ -1,11 +1,10 @@
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
-import { useAddToCart } from '@shared/hooks/useAddToCart';
-import { cartSelectors } from '@shared/store/slices/cart';
+import { useAddToCart, CartCounter } from '@features/cart';
+import { LikeButton } from '@features/toggle-product-like';
+import { cartSelectors } from '@entities/cart';
 import { useAppSelector } from '@shared/store/utils';
 import { Button } from '@shared/ui/Button';
-import { CartCounter } from '@shared/ui/CartCounter';
-import { LikeButton } from '@shared/ui/LikeButton';
 import s from './Card.module.css';
 import { Price } from './Price/ui/Price';
 
@@ -14,8 +13,9 @@ type CardProps = {
 };
 export const Card = ({ product }: CardProps) => {
 	const { discount, price, name, tags, id, images } = product;
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-	const isProductInCart = cartProducts.some((p) => p.id === id);
+	const isProductInCart = useAppSelector((state) =>
+		cartSelectors.getIsProductInCart(state, id)
+	);
 	const { addProductToCart } = useAddToCart();
 
 	return (

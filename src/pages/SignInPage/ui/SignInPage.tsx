@@ -1,6 +1,3 @@
-import { SignInForm } from '@widgets/SignInForm';
-import { WithProtection } from '@shared/store/HOCs/WithProtection';
+import { AuthForm } from '@features/auth';
 
-export const SignInPage = WithProtection(() => {
-	return <SignInForm />;
-});
+export const SignInPage = () => <AuthForm mode='sign-in' />;

@@ -1,19 +1,18 @@
 import { CardList } from '@widgets/CardList';
-import { WithProtection } from '@shared/store/HOCs/WithProtection';
+import { LoadMoreProducts } from '@features/load-more-products';
+import { ProductSort } from '@features/sort-products';
+import { useProducts } from '@entities/product';
 import { WithQuery } from '@shared/store/HOCs/WithQuery';
-import { useProducts } from '@shared/store/hooks/useProducts';
-import { LoadMore } from '@shared/ui/LoadMore';
-import { Sort } from '@shared/ui/Sort';
 
 const CardListWithQuery = WithQuery(CardList);
 
-export const HomePage = WithProtection(() => {
+export const HomePage = () => {
 	const { products, isLoading, isError, error } = useProducts();
 
 	return (
 		<div className={'container content'}>
 			{/* TODO: доработать сортировку */}
-			<Sort />
+			<ProductSort />
 
 			<CardListWithQuery
 				title='Лакомства'
@@ -22,7 +21,7 @@ export const HomePage = WithProtection(() => {
 				products={products}
 				error={error}
 			/>
-			<LoadMore />
+			<LoadMoreProducts />
 		</div>
 	);
-});
+};

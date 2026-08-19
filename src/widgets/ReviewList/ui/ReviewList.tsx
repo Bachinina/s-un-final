@@ -1,15 +1,26 @@
 import classNames from 'classnames';
+import { useGetProductQuery } from '@entities/product';
 import { Rating } from '@shared/ui/Rating';
 import { ReviewForm } from './ReviewForm/ReviewForm';
 import s from './ReviewList.module.css';
 
 type ReviewListProps = {
-	product: Product;
+	productId: Product['id'];
 };
-export const ReviewList = ({ product }: ReviewListProps) => {
+export const ReviewList = ({ productId }: ReviewListProps) => {
+	const { productName, reviews } = useGetProductQuery(
+		{ id: productId },
+		{
+			selectFromResult: ({ data }) => ({
+				productName: data?.name,
+				reviews: data?.reviews,
+			}),
+		}
+	);
+
 	return (
 		<div className={classNames(s['product__reviews'])}>
-			{product.reviews.map((review) => (
+			{reviews?.map((review) => (
 				<div className={s['review']} key={review.id}>
 					<div className={s['review__header']}>
 						<div className={s['review__name']}>{review.user.name}</div>
@@ -22,7 +33,7 @@ export const ReviewList = ({ product }: ReviewListProps) => {
 				</div>
 			))}
 
-			<h2>Отзыв о товаре {product.name}</h2>
+			<h2>Отзыв о товаре {productName}</h2>
 			<ReviewForm />
 		</div>
 	);

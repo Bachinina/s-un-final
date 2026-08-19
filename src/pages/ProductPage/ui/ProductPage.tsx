@@ -1,35 +1,32 @@
 import classNames from 'classnames';
 import { useLocation } from 'react-router-dom';
 import { ReviewList } from '@widgets/ReviewList/ui/ReviewList';
+import { CartCounter, ProductCartCounter } from '@features/cart';
+import { LikeButton } from '@features/toggle-product-like';
+import { cartSelectors } from '@entities/cart';
+import { useGetProductQuery } from '@entities/product';
 import qualitySVG from '@shared/assets/icons/quality.svg';
 import truckSVG from '@shared/assets/icons/truck.svg';
-import { useGetProductQuery } from '@shared/store/api/productsApi';
-import { WithProtection } from '@shared/store/HOCs/WithProtection';
-import { cartSelectors } from '@shared/store/slices/cart';
 import { useAppSelector } from '@shared/store/utils';
 import { ButtonBack } from '@shared/ui/ButtonBack';
-import { CartCounter } from '@shared/ui/CartCounter';
-import { LikeButton } from '@shared/ui/LikeButton';
-import { ProductCartCounter } from '@shared/ui/ProductCartCounter/ui/ProductCartCounter';
 import { Rating } from '@shared/ui/Rating';
 import s from './ProductPage.module.css';
 
-export const ProductPage = WithProtection(() => {
+export const ProductPage = () => {
 	const location = useLocation();
 	const { pathname } = location;
 	const productId = pathname.split('/').at(-1) || '';
 
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-
 	const { data: product } = useGetProductQuery({ id: productId });
+	const isProductInCart = useAppSelector((state) =>
+		cartSelectors.getIsProductInCart(state, productId)
+	);
 
 	if (!product) {
 		return <></>;
 	}
 
 	const { id, name, images, description, price, discount } = product;
-
-	const isProductInCart = !!cartProducts.find((p) => p.id === id);
 
 	return (
 		<div className='container content'>
@@ -125,7 +122,7 @@ export const ProductPage = WithProtection(() => {
 					</div>
 				</div>
 			</div>
-			<ReviewList product={product} />
+			<ReviewList productId={id} />
 		</div>
 	);
-});
+};

@@ -5,7 +5,7 @@
 		"moduleResolution": "bundler" /* Resolve imports using bundler-compatible semantics. */,
 		"paths": {
 			"@app": ["./src/app/index.ts"],
-	      "@shared/*": ["./src/shared/*"],
+	    "@shared/*": ["./src/shared/*"],
       "@entities/*": ["./src/entities/*"],
       "@features/*": ["./src/features/*"],
       "@widgets/*": ["./src/widgets/*"],
