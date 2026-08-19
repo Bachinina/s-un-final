@@ -1,13 +1,16 @@
 import classNames from 'classnames';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@shared/ui/Button';
 import { ButtonBack } from '@shared/ui/ButtonBack';
 import { Input } from '@shared/ui/Input';
 import s from './ProfilePage.module.css';
 
 export const ProfilePage = () => {
+	const navigate = useNavigate();
+
 	return (
 		<div className='container content'>
-			<ButtonBack />
+			<ButtonBack onClick={() => navigate(-1)} />
 			<h1 className={s['form__title']}>Мои данные</h1>
 			<form className={classNames(s['form'], s['form'])}>
 				<div className={s['form__row']}>

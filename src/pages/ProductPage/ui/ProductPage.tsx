@@ -1,6 +1,6 @@
 import classNames from 'classnames';
-import { useLocation } from 'react-router-dom';
-import { ReviewList } from '@widgets/ReviewList/ui/ReviewList';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ReviewList } from '@widgets/ReviewList';
 import { CartCounter, ProductCartCounter } from '@features/cart';
 import { LikeButton } from '@features/toggle-product-like';
 import { cartSelectors } from '@entities/cart';
@@ -14,6 +14,7 @@ import s from './ProductPage.module.css';
 
 export const ProductPage = () => {
 	const location = useLocation();
+	const navigate = useNavigate();
 	const { pathname } = location;
 	const productId = pathname.split('/').at(-1) || '';
 
@@ -30,7 +31,7 @@ export const ProductPage = () => {
 
 	return (
 		<div className='container content'>
-			<ButtonBack />
+			<ButtonBack onClick={() => navigate(-1)} />
 			<h1 className={classNames(s['header-title'])}>{name}</h1>
 			<p className='acticul'>
 				Артикул: <b>2388907</b>
