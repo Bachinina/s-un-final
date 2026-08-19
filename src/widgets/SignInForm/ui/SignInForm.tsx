@@ -1,4 +1,6 @@
-import { FC } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import LoadingButton from '@mui/lab/LoadingButton';
 import {
 	Avatar,
 	Box,
@@ -7,19 +9,16 @@ import {
 	TextField,
 	Typography,
 } from '@mui/material';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import { FC } from 'react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { toast } from 'react-toastify';
-import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
-
 import { useDispatch } from 'react-redux';
+import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { useSignInMutation } from '@shared/store/api/authApi';
+import { userActions } from '@shared/store/slices/user';
+import { getMessageFromError } from '@shared/utils';
 import { SignInFormValues } from '../utils/types';
 import { signInFormSchema } from '../utils/validator';
-import { useSignInMutation } from '../../../shared/store/api/authApi';
-import { userActions } from '../../../shared/store/slices/user';
-import { getMessageFromError } from '../../../shared/utils';
 
 export const SignInForm: FC = () => {
 	const dispatch = useDispatch();

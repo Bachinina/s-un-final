@@ -1,10 +1,10 @@
 import { RefObject, useCallback, useLayoutEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../../store/utils';
-import { useProducts } from '../../../store/hooks/useProducts';
+import { useProducts } from '@shared/store/hooks/useProducts';
 import {
 	productsActions,
 	productsSelectors,
-} from '../../../store/slices/products';
+} from '@shared/store/slices/products';
+import { useAppDispatch, useAppSelector } from '@shared/store/utils';
 
 interface UseLoadMoreParams {
 	ref: RefObject<HTMLDivElement>;

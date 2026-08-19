@@ -1,6 +1,6 @@
-import { useCount } from '../hooks/useCount';
-import s from './CartCounter.module.css';
 import classNames from 'classnames';
+import s from './CartCounter.module.css';
+import { useCount } from '../hooks/useCount';
 
 type TCartCounter = {
 	productId: string;

@@ -1,7 +1,8 @@
-import { useState, ChangeEvent } from 'react';
 import classNames from 'classnames';
+import { useState, ChangeEvent } from 'react';
+import { Button } from '@shared/ui/Button';
+import { Rating } from '@shared/ui/Rating';
 import s from './ReviewForm.module.css';
-import { Rating } from '../../../../shared/ui/Rating';
 
 export const ReviewForm = () => {
 	const [reviewText, setReviewText] = useState('');
@@ -25,12 +26,13 @@ export const ReviewForm = () => {
 				placeholder='Напишите текст отзыва'
 				value={reviewText}
 				onChange={handleChange}></textarea>
-			<button
+			<Button
+				variant='primary'
 				type='submit'
-				className={classNames(s['form__btn'], s['pramary'])}
+				className={s['form__btn']}
 				onClick={handleClick}>
 				Отправить отзыв
-			</button>
+			</Button>
 		</form>
 	);
 };

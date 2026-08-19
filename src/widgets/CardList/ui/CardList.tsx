@@ -1,4 +1,5 @@
-import { Card } from '../../../shared/ui/Card';
+import classNames from 'classnames';
+import { Card } from '@shared/ui/Card';
 import s from './CardList.module.css';
 
 type CardListProps = {
@@ -11,7 +12,7 @@ export const CardList = ({ title, products }: CardListProps) => {
 	}
 
 	return (
-		<div className={s['card-list']}>
+		<div className={classNames(s['card-list'], s['container'])}>
 			<div className={s['card-list__header']}>
 				<h2 className={s['card-list__title']}>{title}</h2>
 			</div>

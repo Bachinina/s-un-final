@@ -1,8 +1,8 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { WithQuery } from '../../../shared/store/HOCs/WithQuery';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { CardList } from '../../../widgets/CardList';
+import { CardList } from '@widgets/CardList';
+import { WithProtection } from '@shared/store/HOCs/WithProtection';
+import { WithQuery } from '@shared/store/HOCs/WithQuery';
+import { useProducts } from '@shared/store/hooks/useProducts';
+import { ButtonBack } from '@shared/ui/ButtonBack';
 
 const CardListWithQuery = WithQuery(CardList);
 
@@ -10,8 +10,7 @@ export const FavoritesPage = WithProtection(() => {
 	const { isLoading, isError, products, error } = useProducts();
 
 	return (
-		<>
-			<br />
+		<div className='container content'>
 			<ButtonBack />
 			<CardListWithQuery
 				title='Избранные'
@@ -20,6 +19,6 @@ export const FavoritesPage = WithProtection(() => {
 				products={products}
 				error={error}
 			/>
-		</>
+		</div>
 	);
 });

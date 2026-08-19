@@ -1,6 +1,6 @@
-import { FC } from 'react';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { yupResolver } from '@hookform/resolvers/yup';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import LoadingButton from '@mui/lab/LoadingButton';
 import {
 	Avatar,
 	Box,
@@ -9,16 +9,16 @@ import {
 	TextField,
 	Typography,
 } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import { FC } from 'react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
+import { useDispatch } from 'react-redux';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { useSignUpMutation } from '@shared/store/api/authApi';
+import { userActions } from '@shared/store/slices/user';
+import { getMessageFromError } from '@shared/utils';
 import { SignUpFormValues } from '../utils/types';
 import { signUpFormSchema } from '../utils/validator';
-import { userActions } from '../../../shared/store/slices/user';
-import { getMessageFromError } from '../../../shared/utils';
-import { useSignUpMutation } from '../../../shared/store/api/authApi';
 
 export const SignUpForm: FC = () => {
 	const dispatch = useDispatch();

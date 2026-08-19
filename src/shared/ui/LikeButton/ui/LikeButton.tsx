@@ -1,14 +1,15 @@
-import s from './LikeButton.module.css';
-import { ReactComponent as LikeSvg } from './../../../assets/icons/like.svg';
 import classNames from 'classnames';
-import { useAppSelector } from '../../../store/utils';
-import { userSelectors } from '../../../store/slices/user';
-import {
-	useSetLikeProductMutation,
-	useDeleteLikeProductMutation,
-	IErrorResponse,
-} from '../../../store/api/productsApi';
 import { toast } from 'react-toastify';
+import { ReactComponent as LikeSvg } from '@shared/assets/icons/like.svg';
+import {
+	IErrorResponse,
+	useDeleteLikeProductMutation,
+	useSetLikeProductMutation,
+} from '@shared/store/api/productsApi';
+import { userSelectors } from '@shared/store/slices/user';
+import { useAppSelector } from '@shared/store/utils';
+import { Button } from '@shared/ui/Button';
+import s from './LikeButton.module.css';
 
 type TLikeButtonProps = {
 	product: Product;
@@ -41,12 +42,13 @@ export const LikeButton = ({ product }: TLikeButtonProps) => {
 	};
 
 	return (
-		<button
+		<Button
+			variant='icon'
 			className={classNames(s['card__favorite'], {
 				[s['card__favorite_is-active']]: isLike,
 			})}
 			onClick={toggleLike}>
 			<LikeSvg />
-		</button>
+		</Button>
 	);
 };

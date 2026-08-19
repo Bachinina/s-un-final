@@ -1,5 +1,6 @@
-import { Alert, CircularProgress, Stack } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import { useRef } from 'react';
+import { Loader } from '@shared/ui/Loader';
 import { useLoadMore } from '../hooks/useLoadMore';
 
 export const LoadMore = () => {
@@ -13,7 +14,7 @@ export const LoadMore = () => {
 			justifyContent='center'
 			alignItems='center'
 			sx={{ my: 5 }}>
-			{isFetching && <CircularProgress />}
+			{isFetching && <Loader />}
 			{isEndOfList && <Alert severity='success'>End of list!</Alert>}
 		</Stack>
 	);

@@ -1,10 +1,11 @@
-import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
-import { Link } from 'react-router-dom';
-import s from '../../CartPage.module.css';
 import classNames from 'classnames';
 import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
+import { Link } from 'react-router-dom';
+import { ReactComponent as TrashIcon } from '@shared/assets/icons/trash.svg';
+import { cartActions } from '@shared/store/slices/cart';
+import { Button } from '@shared/ui/Button';
+import { CartCounter } from '@shared/ui/CartCounter';
+import s from '../../CartPage.module.css';
 
 type CartItemProps = {
 	product: CartProduct;
@@ -48,9 +49,11 @@ export const CartItem = ({ product }: CartItemProps) => {
 								</div>
 							</div>
 						</div>
-						<button className={classNames(s['cart-item__bnt-trash'])}>
+						<Button
+							variant='icon'
+							className={classNames(s['cart-item__bnt-trash'])}>
 							<TrashIcon onClick={handleDelete} />
-						</button>
+						</Button>
 					</div>
 				</div>
 			</div>

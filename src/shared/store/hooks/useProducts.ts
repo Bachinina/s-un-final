@@ -1,13 +1,14 @@
 import { useLocation } from 'react-router-dom';
-import { userSelectors } from '../slices/user';
-import { useAppSelector } from '../utils';
-import { isLiked } from '../../utils';
-import { productsSelectors } from '../slices/products';
-import { useGetProductsQuery } from '../api/productsApi';
+import { useGetProductsQuery } from '@shared/store/api/productsApi';
+import { productsSelectors } from '@shared/store/slices/products';
+import { userSelectors } from '@shared/store/slices/user';
+import { useAppSelector } from '@shared/store/utils';
+import { isLiked } from '@shared/utils';
 
 export const useProducts = () => {
 	const { pathname } = useLocation();
 
+	// TODO: сортировку доделать
 	const { searchText, page, perPage, sort } = useAppSelector(
 		productsSelectors.getProductsState
 	);
