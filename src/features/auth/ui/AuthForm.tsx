@@ -9,6 +9,7 @@ import {
 	TextField,
 	Typography,
 } from '@mui/material';
+import { useEffect, useRef } from 'react';
 import { Controller, SubmitHandler, useForm } from 'react-hook-form';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -23,6 +24,7 @@ type AuthFormProps = { mode: 'sign-in' | 'sign-up' };
 
 export const AuthForm = ({ mode }: AuthFormProps) => {
 	const isSignIn = mode === 'sign-in';
+	const emailInputRef = useRef<HTMLInputElement>(null);
 	const dispatch = useAppDispatch();
 	const location = useLocation();
 	const navigate = useNavigate();
@@ -36,6 +38,10 @@ export const AuthForm = ({ mode }: AuthFormProps) => {
 		defaultValues: { email: '', password: '' },
 		resolver: yupResolver(authFormSchema),
 	});
+
+	useEffect(() => {
+		emailInputRef.current?.focus();
+	}, []);
 
 	const submitHandler: SubmitHandler<AuthFormValues> = async (values) => {
 		try {
@@ -88,6 +94,7 @@ export const AuthForm = ({ mode }: AuthFormProps) => {
 						control={control}
 						render={({ field }) => (
 							<TextField
+								inputRef={emailInputRef}
 								margin='normal'
 								label='Email Address'
 								type='email'
