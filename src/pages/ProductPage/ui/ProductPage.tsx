@@ -1,27 +1,27 @@
-import s from './ProductPage.module.css';
-import { useLocation } from 'react-router-dom';
 import classNames from 'classnames';
-import truckSVG from '../../../shared/assets/icons/truck.svg';
-import qualitySVG from '../../../shared/assets/icons/quality.svg';
-import { Rating } from '../../../shared/ui/Rating';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { LikeButton } from '../../../shared/ui/LikeButton';
-import { ReviewList } from '../../../widgets/ReviewList/ui/ReviewList';
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { useGetProductQuery } from '../../../shared/store/api/productsApi';
-import { ProductCartCounter } from '../../../shared/ui/ProductCartCounter/ui/ProductCartCounter';
-import { useAppSelector } from '../../../shared/store/utils';
-import { cartSelectors } from '../../../shared/store/slices/cart';
-import { CartCounter } from '../../../shared/ui/CartCounter';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { ReviewList } from '@widgets/ReviewList';
+import { CartCounter, ProductCartCounter } from '@features/cart';
+import { LikeButton } from '@features/toggle-product-like';
+import { cartSelectors } from '@entities/cart';
+import { useGetProductQuery } from '@entities/product';
+import qualitySVG from '@shared/assets/icons/quality.svg';
+import truckSVG from '@shared/assets/icons/truck.svg';
+import { useAppSelector } from '@shared/store/utils';
+import { ButtonBack } from '@shared/ui/ButtonBack';
+import { Rating } from '@shared/ui/Rating';
+import s from './ProductPage.module.css';
 
-export const ProductPage = WithProtection(() => {
+export const ProductPage = () => {
 	const location = useLocation();
+	const navigate = useNavigate();
 	const { pathname } = location;
 	const productId = pathname.split('/').at(-1) || '';
 
-	const cartProducts = useAppSelector(cartSelectors.getCartProducts);
-
 	const { data: product } = useGetProductQuery({ id: productId });
+	const isProductInCart = useAppSelector((state) =>
+		cartSelectors.getIsProductInCart(state, productId)
+	);
 
 	if (!product) {
 		return <></>;
@@ -29,11 +29,9 @@ export const ProductPage = WithProtection(() => {
 
 	const { id, name, images, description, price, discount } = product;
 
-	const isProductInCart = !!cartProducts.find((p) => p.id === id);
-
 	return (
-		<>
-			<ButtonBack />
+		<div className='container content'>
+			<ButtonBack onClick={() => navigate(-1)} />
 			<h1 className={classNames(s['header-title'])}>{name}</h1>
 			<p className='acticul'>
 				Артикул: <b>2388907</b>
@@ -125,7 +123,7 @@ export const ProductPage = WithProtection(() => {
 					</div>
 				</div>
 			</div>
-			<ReviewList product={product} />
-		</>
+			<ReviewList productId={id} />
+		</div>
 	);
-});
+};

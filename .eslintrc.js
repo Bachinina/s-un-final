@@ -1,4 +1,10 @@
 module.exports = {
+	root: true,
+	env: {
+		browser: true,
+		es2020: true,
+		node: true,
+	},
 	parser: '@typescript-eslint/parser',
 	parserOptions: {
 		ecmaVersion: 2020,
@@ -9,11 +15,15 @@ module.exports = {
 		react: {
 			version: 'detect',
 		},
+		'import/resolver': {
+			typescript: {
+				project: './tsconfig.json',
+			},
+		},
 	},
 	extends: [
+		'eslint:recommended',
 		'plugin:@typescript-eslint/recommended',
-		'plugin:prettier/recommended',
-		'prettier',
 		'plugin:react/recommended',
 		'plugin:react-hooks/recommended',
 		'plugin:import/errors',
@@ -21,6 +31,7 @@ module.exports = {
 		'plugin:import/typescript',
 		'plugin:jsx-a11y/recommended',
 		'plugin:eslint-comments/recommended',
+		'plugin:prettier/recommended',
 	],
 	rules: {
 		semi: [2, 'always'],
@@ -32,5 +43,32 @@ module.exports = {
 		'react/jsx-uses-react': 'off',
 		'react/react-in-jsx-scope': 'off',
 		'@typescript-eslint/explicit-module-boundary-types': 'off',
+		'import/order': [
+			'error',
+			{
+				groups: [
+					'builtin',
+					'external',
+					'internal',
+					['parent', 'sibling', 'index'],
+					'object',
+					'type',
+				],
+				pathGroups: [
+					{ pattern: '@app/**', group: 'internal', position: 'before' },
+					{ pattern: '@pages/**', group: 'internal', position: 'before' },
+					{ pattern: '@widgets/**', group: 'internal', position: 'before' },
+					{ pattern: '@features/**', group: 'internal', position: 'before' },
+					{ pattern: '@entities/**', group: 'internal', position: 'before' },
+					{ pattern: '@shared/**', group: 'internal', position: 'before' },
+				],
+				pathGroupsExcludedImportTypes: ['builtin'],
+				'newlines-between': 'never',
+				alphabetize: {
+					order: 'asc',
+					caseInsensitive: true,
+				},
+			},
+		],
 	},
 };

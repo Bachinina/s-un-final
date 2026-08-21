@@ -1,21 +1,21 @@
-import { ReactComponent as TrashIcon } from '../../../../../shared/assets/icons/trash.svg';
-import { Link } from 'react-router-dom';
-import s from '../../CartPage.module.css';
 import classNames from 'classnames';
-import { useDispatch } from 'react-redux';
-import { cartActions } from '../../../../../shared/store/slices/cart';
-import { CartCounter } from '../../../../../shared/ui/CartCounter';
+import { Link } from 'react-router-dom';
+import { CartCounter, RemoveFromCartButton } from '@features/cart';
+import { cartSelectors } from '@entities/cart';
+import { useAppSelector } from '@shared/store/utils';
+import s from '../../CartPage.module.css';
 
 type CartItemProps = {
-	product: CartProduct;
+	productId: CartProduct['id'];
 };
-export const CartItem = ({ product }: CartItemProps) => {
-	const dispatch = useDispatch();
-	const { id, name, images, price, discount } = product;
+export const CartItem = ({ productId }: CartItemProps) => {
+	const product = useAppSelector((state) =>
+		cartSelectors.getCartProductById(state, productId)
+	);
 
-	const handleDelete = () => {
-		dispatch(cartActions.deleteCartProduct(id));
-	};
+	if (!product) return null;
+
+	const { id, name, images, price, discount } = product;
 	return (
 		<div className={classNames(s['cart-item'])}>
 			<div className={classNames(s['cart-item__desc'])}>
@@ -48,9 +48,10 @@ export const CartItem = ({ product }: CartItemProps) => {
 								</div>
 							</div>
 						</div>
-						<button className={classNames(s['cart-item__bnt-trash'])}>
-							<TrashIcon onClick={handleDelete} />
-						</button>
+						<RemoveFromCartButton
+							productId={id}
+							className={classNames(s['cart-item__bnt-trash'])}
+						/>
 					</div>
 				</div>
 			</div>

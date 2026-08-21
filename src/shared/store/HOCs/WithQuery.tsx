@@ -1,15 +1,9 @@
-import {
-	Alert,
-	AlertTitle,
-	Box,
-	Button,
-	CircularProgress,
-	Container,
-} from '@mui/material';
-import { FC, ComponentType } from 'react';
-import { getMessageFromError } from '../../utils';
+import { Alert, AlertTitle, Box, Button, Container } from '@mui/material';
 import { SerializedError } from '@reduxjs/toolkit';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
+import { FC, ComponentType } from 'react';
+import { Loader } from '@shared/ui/Loader';
+import { getMessageFromError } from '@shared/utils';
 
 interface WithQueryProps {
 	isLoading: boolean;
@@ -45,7 +39,7 @@ export const WithQuery = <T extends object>(
 		if (isLoading) {
 			return (
 				<Box sx={{ display: 'flex', justifyContent: 'center' }}>
-					<CircularProgress />
+					<Loader />
 				</Box>
 			);
 		}

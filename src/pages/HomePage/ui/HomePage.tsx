@@ -1,16 +1,19 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { WithQuery } from '../../../shared/store/HOCs/WithQuery';
-import { LoadMore } from '../../../shared/ui/LoadMore';
-import { CardList } from '../../../widgets/CardList';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
+import { CardList } from '@widgets/CardList';
+import { LoadMoreProducts } from '@features/load-more-products';
+import { ProductSort } from '@features/sort-products';
+import { useProducts } from '@entities/product';
+import { WithQuery } from '@shared/store/HOCs/WithQuery';
 
 const CardListWithQuery = WithQuery(CardList);
 
-export const HomePage = WithProtection(() => {
+export const HomePage = () => {
 	const { products, isLoading, isError, error } = useProducts();
 
 	return (
-		<>
+		<div className={'container content'}>
+			{/* TODO: доработать сортировку */}
+			<ProductSort />
+
 			<CardListWithQuery
 				title='Лакомства'
 				isLoading={isLoading}
@@ -18,7 +21,7 @@ export const HomePage = WithProtection(() => {
 				products={products}
 				error={error}
 			/>
-			<LoadMore />
-		</>
+			<LoadMoreProducts />
+		</div>
 	);
-});
+};

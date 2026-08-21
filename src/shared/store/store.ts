@@ -1,8 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
-import AppApi from '../api/ApiServise';
+import AppApi from '@shared/api/ApiServise';
+import { baseApi } from './api/baseApi';
 import { rootReducer } from './reducers/rootReducer';
-import { authApi } from './api/authApi';
-import { productsApi } from './api/productsApi';
 
 export const store = configureStore({
 	reducer: rootReducer,
@@ -12,5 +11,5 @@ export const store = configureStore({
 			thunk: {
 				extraArgument: AppApi,
 			},
-		}).concat([authApi.middleware, productsApi.middleware]),
+		}).concat(baseApi.middleware),
 });

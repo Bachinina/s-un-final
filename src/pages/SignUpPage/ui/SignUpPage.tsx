@@ -1,6 +1,3 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { SignUpForm } from '../../../widgets/SignUpForm';
+import { AuthForm } from '@features/auth';
 
-export const SignUpPage = WithProtection(() => {
-	return <SignUpForm />;
-});
+export const SignUpPage = () => <AuthForm mode='sign-up' />;

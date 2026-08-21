@@ -1,11 +1,15 @@
-import { useNavigate } from 'react-router-dom';
-import { ReactComponent as BackSvg } from './../../../assets/icons/back.svg';
+import { MouseEventHandler } from 'react';
+import { ReactComponent as BackSvg } from '@shared/assets/icons/back.svg';
+import { Button } from '@shared/ui/Button';
 
-export const ButtonBack = () => {
-	const navigate = useNavigate();
+type ButtonBackProps = {
+	onClick: MouseEventHandler<HTMLButtonElement>;
+};
+
+export const ButtonBack = ({ onClick }: ButtonBackProps) => {
 	return (
-		<button onClick={() => navigate(-1)}>
+		<Button variant='icon' aria-label='Назад' onClick={onClick}>
 			<BackSvg />
-		</button>
+		</Button>
 	);
 };

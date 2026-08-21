@@ -1,18 +1,18 @@
-import { WithProtection } from '../../../shared/store/HOCs/WithProtection';
-import { WithQuery } from '../../../shared/store/HOCs/WithQuery';
-import { useProducts } from '../../../shared/store/hooks/useProducts';
-import { ButtonBack } from '../../../shared/ui/ButtonBack';
-import { CardList } from '../../../widgets/CardList';
+import { useNavigate } from 'react-router-dom';
+import { CardList } from '@widgets/CardList';
+import { useProducts } from '@entities/product';
+import { WithQuery } from '@shared/store/HOCs/WithQuery';
+import { ButtonBack } from '@shared/ui/ButtonBack';
 
 const CardListWithQuery = WithQuery(CardList);
 
-export const FavoritesPage = WithProtection(() => {
+export const FavoritesPage = () => {
+	const navigate = useNavigate();
 	const { isLoading, isError, products, error } = useProducts();
 
 	return (
-		<>
-			<br />
-			<ButtonBack />
+		<div className='container content'>
+			<ButtonBack onClick={() => navigate(-1)} />
 			<CardListWithQuery
 				title='Избранные'
 				isLoading={isLoading}
@@ -20,6 +20,6 @@ export const FavoritesPage = WithProtection(() => {
 				products={products}
 				error={error}
 			/>
-		</>
+		</div>
 	);
-});
+};
