@@ -84,6 +84,7 @@
 }
 
 .cart-item__bnt-trash:focus {
+	outline: auto;
 	outline-offset: 4px;
 }
 

@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useId } from 'react';
+import { ReactNode, useId, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import s from './Modal.module.css';
 
@@ -10,10 +10,21 @@ type ModalProps = {
 };
 
 export const Modal = ({ isOpen, title, children, onClose }: ModalProps) => {
+	const closeButtonRef = useRef<HTMLButtonElement>(null);
+	const triggerRef = useRef<HTMLElement | null>(null);
 	const titleId = useId();
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		if (!isOpen) return;
+
+		if (
+			document.activeElement instanceof HTMLElement &&
+			document.activeElement !== closeButtonRef.current
+		) {
+			triggerRef.current = document.activeElement;
+		}
+
+		closeButtonRef.current?.focus();
 
 		const handleKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') onClose();
@@ -23,8 +34,11 @@ export const Modal = ({ isOpen, title, children, onClose }: ModalProps) => {
 
 		return () => {
 			document.removeEventListener('keydown', handleKeyDown);
+			requestAnimationFrame(() => {
+				if (!document.getElementById(titleId)) triggerRef.current?.focus();
+			});
 		};
-	}, [isOpen, onClose]);
+	}, [isOpen, onClose, titleId]);
 
 	if (!isOpen) return null;
 
@@ -46,6 +60,7 @@ export const Modal = ({ isOpen, title, children, onClose }: ModalProps) => {
 				aria-modal='true'
 				aria-labelledby={titleId}>
 				<button
+					ref={closeButtonRef}
 					className={s.closeButton}
 					type='button'
 					aria-label='Закрыть модальное окно'

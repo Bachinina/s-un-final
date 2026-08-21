@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import { memo } from 'react';
 import { CartCounter, useAddToCart } from '@features/cart';
 import { LikeButton } from '@features/toggle-product-like';
 import { cartSelectors } from '@entities/cart';
@@ -12,7 +13,7 @@ type CardListProps = {
 	products: Product[];
 };
 
-const ProductCard = ({ product }: { product: Product }) => {
+const ProductCard = memo(({ product }: { product: Product }) => {
 	const isProductInCart = useAppSelector((state) =>
 		cartSelectors.getIsProductInCart(state, product.id)
 	);
@@ -40,7 +41,9 @@ const ProductCard = ({ product }: { product: Product }) => {
 			}
 		/>
 	);
-};
+});
+
+ProductCard.displayName = 'ProductCard';
 
 export const CardList = ({ title, products }: CardListProps) => {
 	if (!products.length) {

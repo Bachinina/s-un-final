@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useCallback } from 'react';
 import { cartActions, cartSelectors } from '@entities/cart';
 import { useAppDispatch, useAppSelector } from '@shared/store/utils';
 import {
@@ -14,19 +14,37 @@ export const useCartProductCount = (productId: string) => {
 	);
 	const count = product?.count ?? MIN_PRODUCT_COUNT;
 	const stock = product?.stock ?? MAX_PRODUCT_COUNT;
-	const updateCount = (nextCount: number) => {
-		const normalizedCount = normalizeProductCount(nextCount, stock);
-		dispatch(
-			cartActions.setCartProductCount({ id: productId, count: normalizedCount })
-		);
-	};
+	const updateCount = useCallback(
+		(nextCount: number) => {
+			const normalizedCount = normalizeProductCount(nextCount, stock);
+			dispatch(
+				cartActions.setCartProductCount({
+					id: productId,
+					count: normalizedCount,
+				})
+			);
+		},
+		[dispatch, productId, stock]
+	);
+	const handleSetCount = useCallback(
+		(event: ChangeEvent<HTMLInputElement>) =>
+			updateCount(Number(event.target.value)),
+		[updateCount]
+	);
+	const handleIncrement = useCallback(
+		() => updateCount(count + 1),
+		[count, updateCount]
+	);
+	const handleDecrement = useCallback(
+		() => updateCount(count - 1),
+		[count, updateCount]
+	);
 
 	return {
 		count,
 		stock,
-		handleSetCount: (event: ChangeEvent<HTMLInputElement>) =>
-			updateCount(Number(event.target.value)),
-		handleIncrement: () => updateCount(count + 1),
-		handleDecrement: () => updateCount(count - 1),
+		handleSetCount,
+		handleIncrement,
+		handleDecrement,
 	};
 };

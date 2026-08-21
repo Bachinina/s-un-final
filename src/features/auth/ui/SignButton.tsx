@@ -3,17 +3,25 @@ import { userActions } from '@entities/user';
 import { useAppDispatch } from '@shared/store/utils';
 import { Button } from '@shared/ui/Button';
 
-export const SignOutButton = ({ className }: { className?: string }) => {
+export const SignButton = ({
+	className,
+	isAuth,
+}: {
+	className?: string;
+	isAuth: boolean;
+}) => {
 	const dispatch = useAppDispatch();
 	const navigate = useNavigate();
 	return (
 		<Button
 			className={className}
 			onClick={() => {
-				dispatch(userActions.clearUser());
+				if (isAuth) {
+					dispatch(userActions.clearUser());
+				}
 				navigate('/signin');
 			}}>
-			Выйти
+			{isAuth ? 'Выйти' : 'Войти'}
 		</Button>
 	);
 };

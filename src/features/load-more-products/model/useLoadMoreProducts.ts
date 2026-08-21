@@ -6,7 +6,7 @@ import {
 } from '@entities/product';
 import { useAppDispatch, useAppSelector } from '@shared/store/utils';
 
-export const useLoadMoreProducts = (ref: RefObject<HTMLDivElement>) => {
+export const useLoadMoreProducts = (ref: RefObject<HTMLDivElement | null>) => {
 	const dispatch = useAppDispatch();
 	const { products, isFetching, productsCount } = useProducts();
 	const page = useAppSelector(productsSelectors.getPage);

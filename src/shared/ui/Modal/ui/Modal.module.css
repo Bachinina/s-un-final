@@ -49,12 +49,12 @@
 }
 
 .closeButton:hover,
-.closeButton:focus-visible {
+.closeButton:focus {
 	background-color: #eceff1;
 	outline: none;
 }
 
-.closeButton:focus-visible {
+.closeButton:focus {
 	box-shadow: 0 0 0 3px #ffe44d;
 }
 
